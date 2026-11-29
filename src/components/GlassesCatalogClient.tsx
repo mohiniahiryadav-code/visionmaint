@@ -19,14 +19,14 @@ const CATEGORIES: GlassesCostElement["category"][] = [
   "HUD Software",
 ];
 
-type CurrencyCode = "USD" | "INR";
+type CurrencyCode = "INR" | "USD";
 const USD_TO_INR = 84;
 
-function formatPrice(usdAmount: number, currency: CurrencyCode): string {
-  if (currency === "INR") {
-    return `₹${Math.round(usdAmount * USD_TO_INR).toLocaleString("en-IN")}`;
+function formatPrice(inrAmount: number, currency: CurrencyCode): string {
+  if (currency === "USD") {
+    return `$${Math.round(inrAmount / USD_TO_INR).toLocaleString("en-US")}`;
   }
-  return `$${Math.round(usdAmount).toLocaleString("en-US")}`;
+  return `₹${Math.round(inrAmount).toLocaleString("en-IN")}`;
 }
 
 function shortWords(text: string, maxWords: number): string {
@@ -66,7 +66,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
   const [expandedSpecsIds, setExpandedSpecsIds] = useState<Record<string, boolean>>({});
   const [expandedTagsIds, setExpandedTagsIds] = useState<Record<string, boolean>>({});
   const [showCompare, setShowCompare] = useState(false);
-  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const [currency, setCurrency] = useState<CurrencyCode>("INR");
 
   const [calcIndustryId, setCalcIndustryId] = useState(
     industries[0]?.id || "ind-medical"
@@ -171,7 +171,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
         <div className="relative flex flex-wrap items-center gap-2.5 shrink-0">
           {/* Currency Switcher */}
           <div role="group" aria-label="Currency selector" className="inline-flex rounded-full border border-white/10 bg-white/5 p-1">
-            {(["USD", "INR"] as const).map((code) => (
+            {(["INR", "USD"] as const).map((code) => (
               <button
                 key={code}
                 type="button"
@@ -182,7 +182,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                     : "text-[#94A3B8] hover:text-white"
                 }`}
               >
-                {code === "USD" ? "USD ($)" : "INR (₹)"}
+                {code === "INR" ? "INR (₹)" : "USD ($)"}
               </button>
             ))}
           </div>

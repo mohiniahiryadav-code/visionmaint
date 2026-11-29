@@ -125,6 +125,18 @@ export function seedDatabase(db: DatabaseSync, force = false) {
     cnt: number;
   };
   if (countRow.cnt > 0 && !force) {
+    // Sync built-in smart_glasses pricing if legacy USD rows remain in SQLite
+    const outdated = db
+      .prepare("SELECT COUNT(*) as cnt FROM smart_glasses WHERE isCustom = 0 AND totalCost < 5000")
+      .get() as { cnt: number };
+    if (outdated.cnt > 0) {
+      const updateStmt = db.prepare(
+        "UPDATE smart_glasses SET totalCost = ?, elements = ? WHERE id = ? AND isCustom = 0"
+      );
+      for (const gl of BUILTIN_SMART_GLASSES) {
+        updateStmt.run(gl.totalCost, JSON.stringify(gl.elements), gl.id);
+      }
+    }
     return;
   }
 

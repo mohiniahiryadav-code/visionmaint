@@ -308,7 +308,7 @@ export function IndustriesClient({
                 <span className="text-[#71717A]">{indGuidesCount} procedures</span>
                 <span className="text-[#0D0D0F] font-semibold">
                   {indGlasses
-                    ? `$${indGlasses.totalCost.toLocaleString()}`
+                    ? `₹${indGlasses.totalCost.toLocaleString("en-IN")}`
                     : "Configured"}
                 </span>
               </div>
@@ -386,8 +386,8 @@ export function IndustriesClient({
                     href="/glasses"
                     className="text-xs font-mono font-semibold text-[#EA580C] hover:underline"
                   >
-                    {selectedGlasses.modelName} • $
-                    {selectedGlasses.totalCost.toLocaleString()}
+                    {selectedGlasses.modelName} • ₹
+                    {selectedGlasses.totalCost.toLocaleString("en-IN")}
                   </Link>
                 )}
               </div>
@@ -653,7 +653,7 @@ export function IndustriesClient({
                     3. Smart Glasses &amp; Element Cost Profile
                   </h3>
                   <span className="text-xs font-mono font-bold text-[#EA580C]">
-                    Estimated Cost: ${wizardTotalCost.toLocaleString()}
+                    Estimated Cost: ₹{wizardTotalCost.toLocaleString("en-IN")}
                   </span>
                 </div>
 
@@ -679,7 +679,7 @@ export function IndustriesClient({
                         <div className="flex items-center justify-between text-[11px] font-mono text-[#52525B] mb-1">
                           <span>{cat}</span>
                           <span className="text-[#0D0D0F] font-bold">
-                            ${chosen?.cost || 0}
+                            ₹{(chosen?.cost || 0).toLocaleString("en-IN")}
                           </span>
                         </div>
                         <select
@@ -699,7 +699,7 @@ export function IndustriesClient({
                         >
                           {opts.map((o) => (
                             <option key={o.name} value={o.name}>
-                              {o.name} (${o.cost})
+                              {o.name} (₹{o.cost.toLocaleString("en-IN")})
                             </option>
                           ))}
                         </select>

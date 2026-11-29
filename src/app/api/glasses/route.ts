@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     const totalCost =
       elements.length > 0
         ? elements.reduce((sum: number, el: { cost?: number }) => sum + Number(el.cost || 0), 0)
-        : Number(body.totalCost || 1500);
+        : Math.min(15000, Number(body.totalCost || 9500));
 
     const model = createSmartGlasses({
       industryId: String(body.industryId),

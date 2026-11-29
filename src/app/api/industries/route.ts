@@ -93,7 +93,7 @@ export async function POST(req: Request) {
       const totalCost =
         elements.length > 0
           ? elements.reduce((acc, el) => acc + Number(el.cost || 0), 0)
-          : Number(body.glassesProfile.totalCost || 1850);
+          : Math.min(15000, Number(body.glassesProfile.totalCost || 11500));
 
       createdGlasses = createSmartGlasses({
         industryId: industry.id,

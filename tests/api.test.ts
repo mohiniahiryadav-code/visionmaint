@@ -24,6 +24,9 @@ test("seeded database contains 7 industries, 7 smart glasses, and 15+ records", 
   for (const g of glasses) {
     const sum = g.elements.reduce((acc, el) => acc + el.cost, 0);
     assert.equal(g.totalCost, sum, `${g.modelName} BOM sum must equal totalCost`);
+    if (!g.isCustom) {
+      assert.ok(g.totalCost <= 15000, `${g.modelName} cost (₹${g.totalCost}) must not exceed ₹15,000`);
+    }
   }
 
   const records = listMaintenanceRecords();
