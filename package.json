@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "GlassOps AI — Multi-Industry Smart Glasses Maintenance & AR HUD Platform with Live ESP32 Vision",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "tsx server.ts",
     "dev:next": "next dev",
