@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: visionmaint-xr
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production npm run start:ws
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0

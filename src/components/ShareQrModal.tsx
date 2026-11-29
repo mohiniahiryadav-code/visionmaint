@@ -11,7 +11,9 @@ interface Props {
 
 export function ShareQrModal({ open, onClose }: Props) {
   const [targetPath, setTargetPath] = useState<"/" | "/glasses-display">("/");
-  const [origin, setOrigin] = useState("http://localhost:3000");
+  const [origin, setOrigin] = useState(
+    process.env.NEXT_PUBLIC_SITE_URL || ""
+  );
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
