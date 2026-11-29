@@ -49,7 +49,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen text-[#0F172A]">
+      <body className="min-h-screen bg-[#F6F6F4] text-[#0D0D0F]">
         <AppShell industries={industries}>{children}</AppShell>
       </body>
     </html>

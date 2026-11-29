@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, Plus } from "lucide-react";
@@ -140,86 +140,73 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-[1600px] mx-auto space-y-6">
-      {/* Future Vision Studio Product Hero Showcase */}
-      <section className="relative rounded-2xl overflow-hidden border border-[#D8E1EC] bg-gradient-to-br from-[#DCE6EE] via-[#C1D4E3] to-[#9EB7CC] min-h-[260px]">
-        {/* Background Product Render */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/glasses-product-studio.jpg"
-          alt="Industrial AR Smart Glasses"
-          className="absolute inset-0 w-full h-full object-cover object-right opacity-95"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#E4EDF4]/95 via-[#D4E1EC]/70 to-transparent" />
+    <div className="bg-[#F6F6F4] min-h-screen">
+      {/* Page header */}
+      <div className="max-w-7xl mx-auto px-6 pt-10 pb-6">
+        <div className="flex items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="font-mono text-[10px] tracking-[0.2em] text-[#A1A1AA] uppercase mb-2">03 / Hardware</div>
+            <h1 className="font-display text-[36px] font-bold tracking-tight text-[#0D0D0F]">Smart Glasses &amp; Cost Matrix</h1>
+            <p className="text-[13px] text-[#52525B] mt-1">BOM configurator · Fleet pricing · Industry-matched hardware specs</p>
+          </div>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-6 pb-16 space-y-6">
+      {/* Obsidian Hardware Banner */}
+      <section className="relative rounded-2xl overflow-hidden border border-[#E4E4E7] bg-[#0A0B0E] p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Background shimmer */}
+        <div className="absolute inset-0 opacity-10" style={{background: "radial-gradient(ellipse 60% 80% at 20% 50%, #0284C7 0%, transparent 70%)"}} />
+        {/* Oversized watermark */}
+        <div aria-hidden="true" className="pointer-events-none select-none absolute right-6 top-2 font-display text-[80px] font-bold tracking-tighter text-white/4 uppercase leading-none">OPTICS</div>
 
-        {/* Subtle Oversized Watermark Display Text (Future Vision style) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-6 top-3 flex justify-between text-5xl sm:text-7xl font-extrabold tracking-tighter text-white/35 uppercase"
-        >
-          <span>FUTURE</span>
-          <span>VISION</span>
+        <div className="relative space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
+            <span className="font-mono text-[9px] tracking-[0.2em] text-[#38BDF8] uppercase">Hardware Matrix — 9 Industry Tiers</span>
+          </div>
+          <h2 className="font-display text-[28px] font-bold text-white tracking-tight">Smart Glasses &amp; Cost Matrix</h2>
+          <p className="text-[13px] text-[#94A3B8] max-w-lg">Compare ruggedized optics, itemized BOM pricing, and fleet volume estimates across all verticals.</p>
         </div>
 
-        <div className="relative z-10 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 min-h-[260px]">
-          <div className="space-y-2.5 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white/85 font-display text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0F172A]">
-              HARDWARE MATRIX — 7 INDUSTRY TIERS
-            </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight leading-tight text-[#0F172A]">
-              Industry Smart Glasses &amp; Cost
-            </h1>
-            <p className="text-[13.5px] leading-relaxed text-[#334155]">
-              Compare ruggedized optics, itemized BOM pricing, and fleet volume estimates.
-            </p>
+        <div className="relative flex flex-wrap items-center gap-2.5 shrink-0">
+          {/* Currency Switcher */}
+          <div role="group" aria-label="Currency selector" className="inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+            {(["USD", "INR"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setCurrency(code)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors ${
+                  currency === code
+                    ? "bg-white text-[#0D0D0F]"
+                    : "text-[#94A3B8] hover:text-white"
+                }`}
+              >
+                {code === "USD" ? "USD ($)" : "INR (₹)"}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {/* Currency Switcher */}
-            <div
-              role="group"
-              aria-label="Currency selector"
-              className="inline-flex rounded-full border border-white/80 bg-white/70 backdrop-blur-md p-1"
-            >
-              {(["USD", "INR"] as const).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setCurrency(code)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-colors ${
-                    currency === code
-                      ? "bg-[#0B0D10] text-white"
-                      : "text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  {code === "USD" ? "USD ($)" : "INR (₹)"}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowCompare((v) => !v)}
-              className="px-4 py-2.5 rounded-full bg-[#0B0D10] hover:bg-[#1E293B] text-white text-xs font-semibold transition-colors"
-            >
-              {showCompare
-                ? "Hide Comparison Table"
-                : "Side-by-Side Comparison"}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowCompare((v) => !v)}
+            className="px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold transition-colors"
+          >
+            {showCompare ? "Hide Comparison" : "Side-by-Side Compare"}
+          </button>
         </div>
       </section>
 
       <div className="space-y-5">
         {/* Clean Underline Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 border-b border-[#E2E8F0]">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 border-b border-[#E4E4E7]">
           <button
             type="button"
             onClick={() => setIndustryFilter("all")}
             className={`shrink-0 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
               industryFilter === "all"
-                ? "border-[#1E40AF] text-[#0F172A] font-semibold"
-                : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                ? "border-[#1E40AF] text-[#0D0D0F] font-semibold"
+                : "border-transparent text-[#71717A] hover:text-[#0D0D0F]"
             }`}
           >
             All ({glasses.length})
@@ -231,8 +218,8 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
               onClick={() => setIndustryFilter(ind.id)}
               className={`shrink-0 px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
                 industryFilter === ind.id
-                  ? "border-[#1E40AF] text-[#0F172A] font-semibold"
-                  : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                  ? "border-[#1E40AF] text-[#0D0D0F] font-semibold"
+                  : "border-transparent text-[#71717A] hover:text-[#0D0D0F]"
               }`}
             >
               {ind.shortName}
@@ -242,14 +229,14 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
 
         {/* Side-by-Side Comparison Matrix */}
         {showCompare && (
-          <div className="rounded-[6px] border border-[#E2E8F0] bg-white overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-[#E4E4E7] bg-[#FAFAFA] text-xs font-bold uppercase tracking-wider text-[#0D0D0F]">
               Side-by-Side Hardware Comparison
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-mono text-[#64748B]">
+                  <tr className="border-b border-[#E4E4E7] bg-[#FAFAFA] text-[11px] font-mono text-[#71717A]">
                     <th className="py-2.5 px-4">Industry</th>
                     <th className="py-2.5 px-4">Model</th>
                     <th className="py-2.5 px-4">Unit Cost</th>
@@ -261,26 +248,26 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
                   {visibleGlasses.map((g) => (
-                    <tr key={g.id} className="hover:bg-[#F8FAFC]">
+                    <tr key={g.id} className="hover:bg-[#FAFAFA]">
                       <td className="py-2.5 px-4 font-medium text-[#1E40AF]">
                         {g.industryName}
                       </td>
-                      <td className="py-2.5 px-4 font-bold text-[#0F172A]">
+                      <td className="py-2.5 px-4 font-bold text-[#0D0D0F]">
                         {g.modelName}
                       </td>
                       <td className="py-2.5 px-4 font-mono font-bold text-[#EA580C] whitespace-nowrap">
                         {formatPrice(g.totalCost, currency)}
                       </td>
-                      <td className="py-2.5 px-4 text-[#475569]">
+                      <td className="py-2.5 px-4 text-[#52525B]">
                         {shortWords(g.displaySpecs, 4)}
                       </td>
-                      <td className="py-2.5 px-4 text-[#475569]">
+                      <td className="py-2.5 px-4 text-[#52525B]">
                         {shortWords(g.cameraSpecs, 4)}
                       </td>
-                      <td className="py-2.5 px-4 font-mono text-[#0F172A] whitespace-nowrap">
+                      <td className="py-2.5 px-4 font-mono text-[#0D0D0F] whitespace-nowrap">
                         {shortRating(g.ipRating)}
                       </td>
-                      <td className="py-2.5 px-4 font-mono text-[#475569] whitespace-nowrap">
+                      <td className="py-2.5 px-4 font-mono text-[#52525B] whitespace-nowrap">
                         {g.weightGrams}g • {g.batteryHours}h
                       </td>
                     </tr>
@@ -323,11 +310,11 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
               <div
                 key={gl.id}
                 className={`rounded-2xl border bg-white overflow-hidden transition-colors shadow-sm ${
-                  isExpanded ? "border-[#0F172A]" : "border-[#D8E1EC]"
+                  isExpanded ? "border-[#0F172A]" : "border-[#E4E4E7]"
                 }`}
               >
                 {/* Dark Studio Card Header */}
-                <div className="bg-[#0B0D10] text-white px-4 py-3.5 flex items-center justify-between gap-3 border-b border-[#1E2430]">
+                <div className="bg-[#0D0D0F] text-white px-4 py-3.5 flex items-center justify-between gap-3 border-b border-[#1E2430]">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="px-2 py-0.5 rounded-full bg-[#1E40AF] text-white font-display text-[10px] font-semibold uppercase tracking-[0.12em]">
@@ -357,25 +344,25 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
 
                 <div className="p-4 space-y-3">
                   {/* 4 Key Metrics Sub-Header Strip (Never Truncated or Overlapping) */}
-                  <div className="grid grid-cols-2 xl:grid-cols-4 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] divide-y xl:divide-y-0 xl:divide-x divide-[#E2E8F0] text-[11px] font-mono">
-                    <div className="px-2.5 py-2 border-r xl:border-r-0 border-[#E2E8F0]">
-                      <span className="text-[#64748B] block text-[10px]">
+                  <div className="grid grid-cols-2 xl:grid-cols-4 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] divide-y xl:divide-y-0 xl:divide-x divide-[#E2E8F0] text-[11px] font-mono">
+                    <div className="px-2.5 py-2 border-r xl:border-r-0 border-[#E4E4E7]">
+                      <span className="text-[#71717A] block text-[10px]">
                         RATING
                       </span>
-                      <span className="text-[#0F172A] font-semibold whitespace-nowrap">
+                      <span className="text-[#0D0D0F] font-semibold whitespace-nowrap">
                         {shortRating(gl.ipRating)}
                       </span>
                     </div>
                     <div className="px-2.5 py-2">
-                      <span className="text-[#64748B] block text-[10px]">
+                      <span className="text-[#71717A] block text-[10px]">
                         WEIGHT
                       </span>
-                      <span className="text-[#0F172A] font-semibold whitespace-nowrap">
+                      <span className="text-[#0D0D0F] font-semibold whitespace-nowrap">
                         {gl.weightGrams} g
                       </span>
                     </div>
-                    <div className="px-2.5 py-2 border-r xl:border-r-0 border-[#E2E8F0]">
-                      <span className="text-[#64748B] block text-[10px]">
+                    <div className="px-2.5 py-2 border-r xl:border-r-0 border-[#E4E4E7]">
+                      <span className="text-[#71717A] block text-[10px]">
                         BATTERY
                       </span>
                       <span className="text-[#15803D] font-semibold whitespace-nowrap">
@@ -383,35 +370,35 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                       </span>
                     </div>
                     <div className="px-2.5 py-2">
-                      <span className="text-[#64748B] block text-[10px]">
+                      <span className="text-[#71717A] block text-[10px]">
                         BOM ITEMS
                       </span>
-                      <span className="text-[#0F172A] font-semibold whitespace-nowrap">
+                      <span className="text-[#0D0D0F] font-semibold whitespace-nowrap">
                         {gl.elements.length} parts
                       </span>
                     </div>
                   </div>
 
                   {/* Cost Tier Summary Strip */}
-                  <div className="grid grid-cols-3 rounded-[6px] border border-[#E2E8F0] divide-x divide-[#E2E8F0] text-[11px] font-mono">
+                  <div className="grid grid-cols-3 rounded-xl border border-[#E4E4E7] divide-x divide-[#E2E8F0] text-[11px] font-mono">
                     <div className="px-2.5 py-1.5">
-                      <span className="text-[#64748B] block text-[10px]">
+                      <span className="text-[#71717A] block text-[10px]">
                         BASE UNIT
                       </span>
-                      <span className="font-semibold text-[#0F172A] whitespace-nowrap">
+                      <span className="font-semibold text-[#0D0D0F] whitespace-nowrap">
                         {formatPrice(baseUnitCost, currency)}
                       </span>
                     </div>
                     <div className="px-2.5 py-1.5">
-                      <span className="text-[#64748B] block text-[10px]">
+                      <span className="text-[#71717A] block text-[10px]">
                         SENSOR
                       </span>
-                      <span className="font-semibold text-[#0F172A] whitespace-nowrap">
+                      <span className="font-semibold text-[#0D0D0F] whitespace-nowrap">
                         {formatPrice(sensorCost, currency)}
                       </span>
                     </div>
                     <div className="px-2.5 py-1.5">
-                      <span className="text-[#64748B] block text-[10px]">
+                      <span className="text-[#71717A] block text-[10px]">
                         TELEMETRY
                       </span>
                       <span className="font-semibold text-[#1E40AF] whitespace-nowrap">
@@ -421,36 +408,36 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                   </div>
 
                   {/* Compact Key-Value Spec Rows (max 5 words per value) */}
-                  <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-[6px] text-xs">
+                  <div className="divide-y divide-[#E2E8F0] border border-[#E4E4E7] rounded-xl text-xs">
                     <div className="px-3 py-1.5 flex items-center justify-between gap-3">
-                      <span className="text-[#64748B] font-mono text-[11px] shrink-0">
+                      <span className="text-[#71717A] font-mono text-[11px] shrink-0">
                         OPTICS
                       </span>
-                      <span className="font-medium text-[#0F172A] text-right">
+                      <span className="font-medium text-[#0D0D0F] text-right">
                         {shortWords(gl.displaySpecs, 5)}
                       </span>
                     </div>
                     <div className="px-3 py-1.5 flex items-center justify-between gap-3">
-                      <span className="text-[#64748B] font-mono text-[11px] shrink-0">
+                      <span className="text-[#71717A] font-mono text-[11px] shrink-0">
                         CAMERA
                       </span>
-                      <span className="font-medium text-[#0F172A] text-right">
+                      <span className="font-medium text-[#0D0D0F] text-right">
                         {shortWords(gl.cameraSpecs, 5)}
                       </span>
                     </div>
                     <div className="px-3 py-1.5 flex items-center justify-between gap-3">
-                      <span className="text-[#64748B] font-mono text-[11px] shrink-0">
+                      <span className="text-[#71717A] font-mono text-[11px] shrink-0">
                         AUDIO
                       </span>
-                      <span className="font-medium text-[#0F172A] text-right">
+                      <span className="font-medium text-[#0D0D0F] text-right">
                         {shortWords(gl.audioCommsSpecs, 5)}
                       </span>
                     </div>
                     <div className="px-3 py-1.5 flex items-center justify-between gap-3">
-                      <span className="text-[#64748B] font-mono text-[11px] shrink-0">
+                      <span className="text-[#71717A] font-mono text-[11px] shrink-0">
                         FRAME
                       </span>
-                      <span className="font-medium text-[#0F172A] text-right">
+                      <span className="font-medium text-[#0D0D0F] text-right">
                         {shortWords(gl.protectionSpecs, 5)}
                       </span>
                     </div>
@@ -461,7 +448,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                     {visibleCerts.map((cert) => (
                       <span
                         key={cert}
-                        className="px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] font-display text-[10.5px] font-medium text-[#334155]"
+                        className="px-2.5 py-0.5 rounded-full bg-[#FAFAFA] border border-[#E4E4E7] font-display text-[10.5px] font-medium text-[#334155]"
                       >
                         {cert}
                       </span>
@@ -475,7 +462,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                             [gl.id]: !showAllTags,
                           }))
                         }
-                        className="px-2.5 py-0.5 rounded-full border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] font-display text-[10.5px] text-[#1E40AF] font-semibold"
+                        className="px-2.5 py-0.5 rounded-full border border-[#E4E4E7] bg-white hover:bg-[#FAFAFA] font-display text-[10.5px] text-[#1E40AF] font-semibold"
                       >
                         {showAllTags ? "Show less" : `+${hiddenCertCount} more`}
                       </button>
@@ -485,7 +472,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                   <button
                     type="button"
                     onClick={() => setExpandedId(isExpanded ? "" : gl.id)}
-                    className="w-full py-2 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#F1F5F9] text-xs font-semibold text-[#0F172A] flex items-center justify-center gap-1.5 transition-colors"
+                    className="w-full py-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#F4F4F5] text-xs font-semibold text-[#0D0D0F] flex items-center justify-center gap-1.5 transition-colors"
                   >
                     {isExpanded
                       ? "Hide Component Cost Breakdown"
@@ -500,9 +487,9 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
 
                 {/* Collapsed by Default BOM Table */}
                 {isExpanded && (
-                  <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2.5">
+                  <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#0D0D0F] font-semibold">
                         Bill of Materials
                       </span>
                       <button
@@ -519,7 +506,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                       </button>
                     </div>
 
-                    <div className="divide-y divide-[#E2E8F0] rounded-[6px] border border-[#E2E8F0] bg-white">
+                    <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E4E4E7] bg-white">
                       {gl.elements.map((el, idx) => (
                         <div
                           key={idx}
@@ -527,25 +514,25 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F1F5F9] text-[10px] font-mono text-[#1E40AF] font-semibold shrink-0">
+                              <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F4F4F5] text-[10px] font-mono text-[#1E40AF] font-semibold shrink-0">
                                 {el.category}
                               </span>
-                              <span className="font-semibold text-[#0F172A] truncate">
+                              <span className="font-semibold text-[#0D0D0F] truncate">
                                 {el.name}
                               </span>
                             </div>
                             {showBomSpecs && (
-                              <div className="text-[11px] text-[#64748B] mt-0.5">
+                              <div className="text-[11px] text-[#71717A] mt-0.5">
                                 {el.spec}
                               </div>
                             )}
                           </div>
-                          <div className="font-mono font-bold text-[#0F172A] shrink-0 whitespace-nowrap">
+                          <div className="font-mono font-bold text-[#0D0D0F] shrink-0 whitespace-nowrap">
                             {formatPrice(el.cost, currency)}
                           </div>
                         </div>
                       ))}
-                      <div className="px-3 py-2 flex items-center justify-between bg-[#0B0D10] text-white text-xs font-mono font-bold">
+                      <div className="px-3 py-2 flex items-center justify-between bg-[#0D0D0F] text-white text-xs font-mono font-bold">
                         <span>TOTAL HARDWARE + HUD</span>
                         <span className="text-[#FDBA74] whitespace-nowrap">
                           {formatPrice(gl.totalCost, currency)}
@@ -560,28 +547,28 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
         </div>
 
         {/* Interactive Fleet Cost Estimator */}
-        <div className="rounded-2xl border border-[#D8E1EC] bg-white p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+        <div className="rounded-2xl border border-[#E4E4E7] bg-white p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4E4E7] pb-4">
             <div>
               <div className="eyebrow text-[#1E40AF]">
                 ENTERPRISE PROCUREMENT
               </div>
-              <h2 className="font-display text-lg font-bold uppercase text-[#0F172A] tracking-tight leading-tight mt-0.5">
+              <h2 className="font-display text-lg font-bold uppercase text-[#0D0D0F] tracking-tight leading-tight mt-0.5">
                 Interactive Fleet Cost Estimator
               </h2>
             </div>
 
             <div className="flex items-center gap-6">
               <div className="text-right">
-                <div className="text-[10px] font-mono text-[#64748B]">
+                <div className="text-[10px] font-mono text-[#71717A]">
                   UNIT COST
                 </div>
-                <div className="text-xl font-mono font-bold text-[#0F172A] whitespace-nowrap">
+                <div className="text-xl font-mono font-bold text-[#0D0D0F] whitespace-nowrap">
                   {formatPrice(calcUnitCost, currency)}
                 </div>
               </div>
-              <div className="text-right border-l border-[#E2E8F0] pl-6">
-                <div className="text-[10px] font-mono text-[#64748B]">
+              <div className="text-right border-l border-[#E4E4E7] pl-6">
+                <div className="text-[10px] font-mono text-[#71717A]">
                   FLEET ({fleetQty}x{fleetDiscount > 0 ? ` -${fleetDiscount * 100}%` : ""})
                 </div>
                 <div className="text-xl font-mono font-bold text-[#EA580C] whitespace-nowrap">
@@ -593,13 +580,13 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#475569] mb-1">
+              <label className="block text-xs font-medium text-[#52525B] mb-1">
                 Target Industry
               </label>
               <select
                 value={calcIndustryId}
                 onChange={(e) => setCalcIndustryId(e.target.value)}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
               >
                 {industries.map((ind) => (
                   <option key={ind.id} value={ind.id}>
@@ -609,18 +596,18 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#475569] mb-1">
+              <label className="block text-xs font-medium text-[#52525B] mb-1">
                 Custom Model Name
               </label>
               <input
                 type="text"
                 value={calcModelName}
                 onChange={(e) => setCalcModelName(e.target.value)}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#475569] mb-1">
+              <label className="block text-xs font-medium text-[#52525B] mb-1">
                 Fleet Units (5 / 10 / 20+ Tier)
               </label>
               <input
@@ -629,7 +616,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                 max={500}
                 value={fleetQty}
                 onChange={(e) => setFleetQty(Math.max(1, Number(e.target.value)))}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs font-mono text-[#0F172A]"
+                className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs font-mono text-[#0D0D0F]"
               />
             </div>
           </div>
@@ -643,11 +630,11 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
               return (
                 <div
                   key={cat}
-                  className="rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-1.5"
+                  className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-[#475569]">{cat}</span>
-                    <span className="text-[#0F172A] font-bold whitespace-nowrap">
+                    <span className="text-[#52525B]">{cat}</span>
+                    <span className="text-[#0D0D0F] font-bold whitespace-nowrap">
                       {formatPrice(chosen?.cost || 0, currency)}
                     </span>
                   </div>
@@ -659,7 +646,7 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
                         setSelectedByCat((prev) => ({ ...prev, [cat]: found }));
                       }
                     }}
-                    className="w-full bg-white border border-[#E2E8F0] rounded-[6px] px-2 py-1.5 text-xs text-[#0F172A]"
+                    className="w-full bg-white border border-[#E4E4E7] rounded-xl px-2 py-1.5 text-xs text-[#0D0D0F]"
                   >
                     {opts.map((o) => (
                       <option key={o.name} value={o.name}>
@@ -671,15 +658,15 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
               );
             })}
 
-            <div className="rounded-[6px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-3 flex flex-col justify-between">
-              <div className="text-xs text-[#475569]">
+            <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#FAFAFA] p-3 flex flex-col justify-between">
+              <div className="text-xs text-[#52525B]">
                 Save profile to matrix
               </div>
               <button
                 type="button"
                 disabled={savingCustom}
                 onClick={handleSaveCustomModel}
-                className="mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[6px] bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-xs"
+                className="mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1C1C1E] text-white font-semibold text-xs"
               >
                 <Plus className="h-3.5 w-3.5" />
                 {savingCustom ? "Saving..." : "Save Custom Glasses"}
@@ -688,11 +675,12 @@ export function GlassesCatalogClient({ initialGlasses, industries }: Props) {
           </div>
 
           {savedBanner && (
-            <div className="rounded-[6px] border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-[#15803D] flex items-center gap-2">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-[#15803D] flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4" /> {savedBanner}
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -295,28 +295,28 @@ export function Esp32VisionHud({
   };
 
   return (
-    <div className="rounded-2xl border border-[#1E2430] bg-[#0B0D10] overflow-hidden text-white shadow-sm">
+    <div className="h-full rounded-2xl border border-[#E4E4E7] bg-white overflow-hidden text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)]">
       {/* Studio Dark Hardware Connection Bar */}
-      <div className="px-4 py-3 border-b border-[#1E2430] bg-[#12151B] flex flex-wrap items-center justify-between gap-2.5">
+      <div className="px-5 py-3.5 border-b border-[#E4E4E7] bg-white text-[#0D0D0F] flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
           <span
             className={`px-2.5 py-0.5 rounded-full font-display text-[10px] font-semibold uppercase tracking-[0.12em] ${
               mode === "esp32"
-                ? "bg-[#15803D] text-white"
-                : "bg-[#1E40AF] text-white"
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-blue-100 text-[#0284C7]"
             }`}
           >
             {mode === "esp32" ? "Live ESP32" : "Simulator"}
           </span>
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.1em] text-white">
+          <span className="font-display text-[12px] font-bold uppercase tracking-[0.1em] text-[#0D0D0F]">
             Optical Camera &amp; HUD Studio
           </span>
-          <span className="text-[11px] font-mono text-[#94A3B8] hidden sm:inline">
+          <span className="text-[11px] font-mono text-[#A1A1AA] hidden sm:inline">
             • {recommendedGlasses?.modelName || "Universal AR Headset"}
           </span>
         </div>
 
-        <div className="inline-flex rounded-[6px] border border-[#262B36] bg-[#0B0D10] p-0.5">
+        <div className="inline-flex rounded-full border border-[#E4E4E7] bg-[#F4F4F5] p-0.5">
           <button
             type="button"
             onClick={() => {
@@ -325,10 +325,10 @@ export function Esp32VisionHud({
                 telemetry: { mode: "simulator", connected: true },
               });
             }}
-            className={`px-2.5 py-1 rounded-[4px] text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors ${
               mode === "simulator"
-                ? "bg-[#262B36] text-white"
-                : "text-[#94A3B8] hover:text-white"
+                ? "bg-white text-[#0D0D0F] shadow-sm"
+                : "text-[#71717A] hover:text-[#0D0D0F]"
             }`}
           >
             Demo Simulator
@@ -345,10 +345,10 @@ export function Esp32VisionHud({
                 },
               });
             }}
-            className={`px-2.5 py-1 rounded-[4px] text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors ${
               mode === "esp32"
-                ? "bg-[#262B36] text-white"
-                : "text-[#94A3B8] hover:text-white"
+                ? "bg-white text-[#0D0D0F] shadow-sm"
+                : "text-[#71717A] hover:text-[#0D0D0F]"
             }`}
           >
             Live ESP32 IP
@@ -357,8 +357,8 @@ export function Esp32VisionHud({
       </div>
 
       {/* Stream URL & Preset Row */}
-      <div className="px-4 py-2.5 border-b border-[#1E2430] bg-[#0F1217] flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-mono text-[#94A3B8]">STREAM URL</span>
+      <div className="px-5 py-2.5 border-b border-[#E4E4E7] bg-[#FAFAFA] flex flex-wrap items-center gap-2">
+        <span className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-widest">Stream URL</span>
         <input
           type="text"
           value={streamInput}

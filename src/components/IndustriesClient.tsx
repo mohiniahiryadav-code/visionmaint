@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -237,31 +237,29 @@ export function IndustriesClient({
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-[1600px] mx-auto space-y-6">
+    <div className="bg-[#F6F6F4] min-h-screen">
+      <div className="max-w-7xl mx-auto px-6 pt-10 pb-16 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#D8E1EC]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-[#E4E4E7]">
         <div>
-          <div className="eyebrow text-[#1D4E78]">
-            VERTICAL SOLUTIONS — INDUSTRY PROFILES
-          </div>
-          <h1 className="font-display text-2xl font-bold uppercase text-[#0F172A] tracking-tight leading-tight mt-1">
+          <div className="font-mono text-[10px] tracking-[0.2em] text-[#A1A1AA] uppercase mb-2">02 / Industries</div>
+          <h1 className="font-display text-[36px] font-bold tracking-tight text-[#0D0D0F]">
             Industries &amp; Custom Builder
           </h1>
-          <p className="text-[13px] leading-relaxed text-[#475569] mt-1">
-            7 field-service verticals + custom industry onboarding.
+          <p className="text-[13px] text-[#52525B] mt-1">9 field-service verticals + custom industry onboarding.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setWizardOpen(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0B0D10] hover:bg-[#1E293B] text-white font-semibold text-xs transition-colors self-start"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0D0D0F] hover:bg-[#1C1C1E] text-white font-semibold text-[12px] tracking-wide transition-colors shadow-lg self-start"
         >
           <Plus className="h-3.5 w-3.5" /> Add Your Industry
         </button>
       </div>
 
       {successMsg && (
-        <div className="rounded-[6px] border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-[#15803D] flex items-center gap-2">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-[#15803D] flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4" /> {successMsg}
         </div>
       )}
@@ -283,32 +281,32 @@ export function IndustriesClient({
               className={`text-left rounded-2xl border p-4 transition-colors ${
                 active
                   ? "bg-white border-[#1D4E78] ring-1 ring-[#1D4E78]"
-                  : "bg-white border-[#D8E1EC] hover:border-[#94A3B8]"
+                  : "bg-white border-[#E4E4E7] hover:border-[#94A3B8]"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="h-9 w-9 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-[#0F172A]">
+                <div className="h-9 w-9 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] flex items-center justify-center text-[#0D0D0F]">
                   <IndustryIcon name={ind.iconName} className="h-4 w-4" />
                 </div>
                 <span
                   className={`font-display text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border ${
                     ind.isCustom
                       ? "border-orange-200 bg-[#FFF7ED] text-[#EA580C]"
-                      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+                      : "border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B]"
                   }`}
                 >
                   {ind.isCustom ? "Custom" : "Enterprise"}
                 </span>
               </div>
-              <h3 className="font-display text-sm font-bold text-[#0F172A] leading-tight mt-3 truncate">
+              <h3 className="font-display text-sm font-bold text-[#0D0D0F] leading-tight mt-3 truncate">
                 {ind.name}
               </h3>
-              <p className="text-[12.5px] text-[#475569] mt-1 truncate">
+              <p className="text-[12.5px] text-[#52525B] mt-1 truncate">
                 {ind.complianceStandard}
               </p>
-              <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-[#64748B]">{indGuidesCount} procedures</span>
-                <span className="text-[#0F172A] font-semibold">
+              <div className="mt-3 pt-2.5 border-t border-[#E4E4E7] flex items-center justify-between text-[11px] font-mono">
+                <span className="text-[#71717A]">{indGuidesCount} procedures</span>
+                <span className="text-[#0D0D0F] font-semibold">
                   {indGlasses
                     ? `$${indGlasses.totalCost.toLocaleString()}`
                     : "Configured"}
@@ -321,25 +319,25 @@ export function IndustriesClient({
 
       {/* Selected Industry Details */}
       {selectedIndustry && (
-        <div className="rounded-[6px] border border-[#E2E8F0] bg-white p-5 space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+        <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold text-[#0F172A]">
+                <h2 className="text-lg font-bold text-[#0D0D0F]">
                   {selectedIndustry.name}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-mono text-[#1E40AF] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-[4px] border border-[#E4E4E7] bg-[#FAFAFA] text-[11px] font-mono text-[#1E40AF] font-semibold">
                   {selectedIndustry.complianceStandard}
                 </span>
               </div>
-              <p className="text-xs text-[#475569] mt-1">
+              <p className="text-xs text-[#52525B] mt-1">
                 {selectedIndustry.description}
               </p>
             </div>
 
             <Link
               href={`/?industry=${encodeURIComponent(selectedIndustry.id)}`}
-              className="shrink-0 px-4 py-2 rounded-[6px] bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold"
+              className="shrink-0 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1C1C1E] text-white text-xs font-semibold"
             >
               Launch in Command Console
             </Link>
@@ -347,11 +345,11 @@ export function IndustriesClient({
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="space-y-4">
-              <div className="rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#0F172A] font-bold mb-2.5">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
+                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#0D0D0F] font-bold mb-2.5">
                   Mandatory Safety Checklist
                 </h3>
-                <ul className="space-y-2 text-xs text-[#475569]">
+                <ul className="space-y-2 text-xs text-[#52525B]">
                   {selectedIndustry.safetyChecklist.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <CheckCircle2 className="h-3.5 w-3.5 text-[#15803D] shrink-0 mt-0.5" />
@@ -361,15 +359,15 @@ export function IndustriesClient({
                 </ul>
               </div>
 
-              <div className="rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#0F172A] font-bold mb-2.5">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4">
+                <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#0D0D0F] font-bold mb-2.5">
                   Equipment Categories
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedIndustry.equipmentCategories.map((cat) => (
                     <span
                       key={cat}
-                      className="px-2.5 py-1 rounded-[6px] bg-white border border-[#E2E8F0] text-xs text-[#475569]"
+                      className="px-2.5 py-1 rounded-xl bg-white border border-[#E4E4E7] text-xs text-[#52525B]"
                     >
                       {cat}
                     </span>
@@ -380,7 +378,7 @@ export function IndustriesClient({
 
             <div className="lg:col-span-2 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D0D0F]">
                   Domain Repair Procedures ({selectedGuides.length})
                 </h3>
                 {selectedGlasses && (
@@ -395,29 +393,29 @@ export function IndustriesClient({
               </div>
 
               {selectedGuides.length === 0 ? (
-                <div className="rounded-[6px] border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">
+                <div className="rounded-xl border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#71717A]">
                   No repair guides yet for this industry. Use the Command Console to project custom instructions.
                 </div>
               ) : (
-                <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-[6px] overflow-hidden">
+                <div className="divide-y divide-[#E2E8F0] border border-[#E4E4E7] rounded-xl overflow-hidden">
                   {selectedGuides.map((g) => (
                     <div key={g.id} className="p-4 bg-white">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[11px] font-mono text-[#1E40AF] font-semibold">
                           {g.faultCode} • {g.equipmentName}
                         </span>
-                        <span className="text-[11px] font-mono text-[#64748B]">
+                        <span className="text-[11px] font-mono text-[#71717A]">
                           {g.steps.length} steps • ~{g.estimatedMinutes} min
                         </span>
                       </div>
-                      <h4 className="text-sm font-semibold text-[#0F172A] mt-1">
+                      <h4 className="text-sm font-semibold text-[#0D0D0F] mt-1">
                         {g.title}
                       </h4>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {g.keywords.map((kw) => (
                           <span
                             key={kw}
-                            className="px-2 py-0.5 rounded-[4px] bg-[#F8FAFC] border border-[#E2E8F0] text-[10px] font-mono text-[#475569]"
+                            className="px-2 py-0.5 rounded-[4px] bg-[#FAFAFA] border border-[#E4E4E7] text-[10px] font-mono text-[#52525B]"
                           >
                             {kw}
                           </span>
@@ -438,15 +436,15 @@ export function IndustriesClient({
           role="dialog"
           aria-modal="true"
           aria-label="Add Your Industry Builder"
-          className="fixed inset-0 z-50 bg-[#0B0D10]/55 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0D0D0F]/55 flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="w-full max-w-3xl rounded-[6px] border border-[#E2E8F0] bg-white shadow-xl overflow-hidden my-6">
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
+          <div className="w-full max-w-3xl rounded-xl border border-[#E4E4E7] bg-white shadow-xl overflow-hidden my-6">
+            <div className="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between bg-[#FAFAFA]">
               <div>
-                <h2 className="text-base font-bold text-[#0F172A]">
+                <h2 className="text-base font-bold text-[#0D0D0F]">
                   Add Your Industry Builder
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#52525B]">
                   Configure a custom industry, initial repair guide, and Smart Glasses BOM cost profile.
                 </p>
               </div>
@@ -454,7 +452,7 @@ export function IndustriesClient({
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setWizardOpen(false)}
-                className="p-1.5 rounded-[6px] text-[#64748B] hover:text-[#0F172A]"
+                className="p-1.5 rounded-xl text-[#71717A] hover:text-[#0D0D0F]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -465,7 +463,7 @@ export function IndustriesClient({
               className="p-5 space-y-5 max-h-[80vh] overflow-y-auto"
             >
               {errorMsg && (
-                <div className="rounded-[6px] border border-red-200 bg-red-50 px-3 py-2 text-xs text-[#DC2626]">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-[#DC2626]">
                   {errorMsg}
                 </div>
               )}
@@ -476,7 +474,7 @@ export function IndustriesClient({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Industry Name *
                     </label>
                     <input
@@ -485,24 +483,24 @@ export function IndustriesClient({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Solar Microgrid / Marine"
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:bg-white focus:border-[#1E40AF]"
+                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F] focus:outline-none focus:bg-white focus:border-[#1E40AF]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Safety / Compliance Standard
                     </label>
                     <input
                       type="text"
                       value={complianceStandard}
                       onChange={(e) => setComplianceStandard(e.target.value)}
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:bg-white focus:border-[#1E40AF]"
+                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F] focus:outline-none focus:bg-white focus:border-[#1E40AF]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#475569] mb-1">
+                  <label className="block text-xs font-medium text-[#52525B] mb-1">
                     Description
                   </label>
                   <input
@@ -510,13 +508,13 @@ export function IndustriesClient({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Key maintenance workflows & field equipment..."
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Icon
                     </label>
                     <div className="flex flex-wrap gap-1.5">
@@ -525,10 +523,10 @@ export function IndustriesClient({
                           key={ic}
                           type="button"
                           onClick={() => setIconName(ic)}
-                          className={`p-2 rounded-[6px] border ${
+                          className={`p-2 rounded-xl border ${
                             iconName === ic
                               ? "bg-[#0F172A] border-[#0F172A] text-white"
-                              : "bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]"
+                              : "bg-[#FAFAFA] border-[#E4E4E7] text-[#52525B]"
                           }`}
                         >
                           <IndustryIcon name={ic} className="h-3.5 w-3.5" />
@@ -537,7 +535,7 @@ export function IndustriesClient({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Marker Accent
                     </label>
                     <div className="flex flex-wrap gap-2 pt-1">
@@ -546,7 +544,7 @@ export function IndustriesClient({
                           key={col}
                           type="button"
                           onClick={() => setAccentColor(col)}
-                          className={`h-6 w-6 rounded-[6px] border-2 ${
+                          className={`h-6 w-6 rounded-xl border-2 ${
                             accentColor === col
                               ? "border-[#0F172A] scale-110"
                               : "border-transparent"
@@ -560,31 +558,31 @@ export function IndustriesClient({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Safety Checklist (one per line)
                     </label>
                     <textarea
                       rows={3}
                       value={checklistText}
                       onChange={(e) => setChecklistText(e.target.value)}
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#475569] mb-1">
+                    <label className="block text-xs font-medium text-[#52525B] mb-1">
                       Equipment Categories (comma separated)
                     </label>
                     <textarea
                       rows={3}
                       value={categoriesText}
                       onChange={(e) => setCategoriesText(e.target.value)}
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                      className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+              <div className="space-y-3 pt-3 border-t border-[#E4E4E7]">
                 <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#1E40AF] font-bold">
                   2. Initial Repair Guide (Optional)
                 </h3>
@@ -594,14 +592,14 @@ export function IndustriesClient({
                     value={guideTitle}
                     onChange={(e) => setGuideTitle(e.target.value)}
                     placeholder="Guide Title (e.g. Inverter IGBT Fault)"
-                    className="sm:col-span-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="sm:col-span-2 bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                   <input
                     type="text"
                     value={guideFaultCode}
                     onChange={(e) => setGuideFaultCode(e.target.value)}
                     placeholder="Fault Code (SOL-INV-01)"
-                    className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs font-mono text-[#0F172A]"
+                    className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs font-mono text-[#0D0D0F]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -610,21 +608,21 @@ export function IndustriesClient({
                     value={guideEquipment}
                     onChange={(e) => setGuideEquipment(e.target.value)}
                     placeholder="Equipment Name"
-                    className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                   <input
                     type="text"
                     value={guideKeywords}
                     onChange={(e) => setGuideKeywords(e.target.value)}
                     placeholder="Search Keywords (comma sep)"
-                    className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                   <select
                     value={guideSeverity}
                     onChange={(e) =>
                       setGuideSeverity(e.target.value as WarningLevel)
                     }
-                    className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs font-mono text-[#0F172A]"
+                    className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs font-mono text-[#0D0D0F]"
                   >
                     <option value="INFO">INFO</option>
                     <option value="CAUTION">CAUTION</option>
@@ -637,19 +635,19 @@ export function IndustriesClient({
                     value={guideStepTitle}
                     onChange={(e) => setGuideStepTitle(e.target.value)}
                     placeholder="Step 1 Title"
-                    className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                   <input
                     type="text"
                     value={guideStepInstruction}
                     onChange={(e) => setGuideStepInstruction(e.target.value)}
                     placeholder="Step 1 Instruction for Smart Glasses display"
-                    className="sm:col-span-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                    className="sm:col-span-2 bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+              <div className="space-y-3 pt-3 border-t border-[#E4E4E7]">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[11px] font-mono uppercase tracking-wider text-[#1E40AF] font-bold">
                     3. Smart Glasses &amp; Element Cost Profile
@@ -664,7 +662,7 @@ export function IndustriesClient({
                   value={glassesModelName}
                   onChange={(e) => setGlassesModelName(e.target.value)}
                   placeholder="Custom Smart Glasses Model Name (e.g. SolarLens AR-X1)"
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-[6px] px-3 py-2 text-xs text-[#0F172A]"
+                  className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs text-[#0D0D0F]"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -676,11 +674,11 @@ export function IndustriesClient({
                     return (
                       <div
                         key={cat}
-                        className="rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] p-2.5"
+                        className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-2.5"
                       >
-                        <div className="flex items-center justify-between text-[11px] font-mono text-[#475569] mb-1">
+                        <div className="flex items-center justify-between text-[11px] font-mono text-[#52525B] mb-1">
                           <span>{cat}</span>
-                          <span className="text-[#0F172A] font-bold">
+                          <span className="text-[#0D0D0F] font-bold">
                             ${chosen?.cost || 0}
                           </span>
                         </div>
@@ -697,7 +695,7 @@ export function IndustriesClient({
                               }));
                             }
                           }}
-                          className="w-full bg-white border border-[#E2E8F0] rounded-[6px] px-2 py-1.5 text-xs text-[#0F172A]"
+                          className="w-full bg-white border border-[#E4E4E7] rounded-xl px-2 py-1.5 text-xs text-[#0D0D0F]"
                         >
                           {opts.map((o) => (
                             <option key={o.name} value={o.name}>
@@ -711,18 +709,18 @@ export function IndustriesClient({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E2E8F0]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E4E4E7]">
                 <button
                   type="button"
                   onClick={() => setWizardOpen(false)}
-                  className="px-4 py-2 rounded-[6px] border border-[#E2E8F0] text-xs text-[#475569] hover:text-[#0F172A]"
+                  className="px-4 py-2 rounded-xl border border-[#E4E4E7] text-xs text-[#52525B] hover:text-[#0D0D0F]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-[6px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs"
+                  className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs"
                 >
                   {submitting
                     ? "Creating Industry..."
@@ -733,6 +731,7 @@ export function IndustriesClient({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
