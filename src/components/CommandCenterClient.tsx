@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Play, Search, ArrowRight, Zap, Eye, Mic, ChevronDown } from "lucide-react";
+import { Search, ArrowRight, Zap, Eye, Mic, ChevronDown } from "lucide-react";
 import { Esp32VisionHud } from "./Esp32VisionHud";
+import { FieldWorkflowSuite } from "./FieldWorkflowSuite";
 import type {
   HudLiveState,
   HudPushEntry,
@@ -870,6 +871,24 @@ export function CommandCenterClient({
               />
             </div>
           </div>
+
+          {/* Field Maintenance Workflow Suite: QR Lookup, Voice AI, Inspection History & PDF Report */}
+          <FieldWorkflowSuite
+            activeAssetId={assetId}
+            technicianName={technicianName}
+            glassesModel={recommendedGlasses?.modelName || "VisionMaint XR Headset"}
+            onSelectAssetId={setAssetId}
+            onLoadFaultScenario={(query) => {
+              setSearchQuery(query);
+              setCategoryFilter("All");
+              document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            onPushToHud={pushToHud}
+            onSavedRecordToast={(msg) => {
+              setSaveToast(msg);
+              setTimeout(() => setSaveToast(null), 3200);
+            }}
+          />
 
           {/* Quick-access nav strip */}
           <div className="mt-8 grid sm:grid-cols-3 gap-4">

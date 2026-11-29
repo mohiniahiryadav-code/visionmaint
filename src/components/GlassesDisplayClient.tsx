@@ -123,7 +123,7 @@ export function GlassesDisplayClient({ initialState }: Props) {
   const payload = hudState.currentPayload;
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#0B0D10] text-white p-4 sm:p-8 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#000000] text-white p-4 sm:p-8 flex flex-col justify-between">
       <div className="max-w-5xl w-full mx-auto space-y-6 flex-1 flex flex-col justify-center">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
